@@ -76,19 +76,19 @@
 		"type": "image",
 		"src": "static/images/thottavadi_2.png",
 		"title": "Thottavadi",
-		"likabilityScore": 98
+		"likabilityScore": 50
 	},
 	{
 		"type": "image",
 		"src": "static/images/dirt-to-data.png",
 		"title": "Dirt to Data",
-		"likabilityScore": 80
+		"likabilityScore": 75
 	},
 	{
 		"type": "image",
 		"src": "static/images/tinkerterra.png",
 		"title": "TinkerTerra",
-		"likabilityScore": 80
+		"likabilityScore": 75
 	},
 	{
 		"type": "image",
