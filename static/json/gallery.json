@@ -47,7 +47,8 @@
 	{
 		"type": "image",
 		"src": "static/images/kulfi.jpeg",
-		"title": "Kulfi Orientation"
+		"title": "Kulfi Orientation",
+		"likabilityScore": 50
 	},
 	{
 		"type": "image",
@@ -57,7 +58,8 @@
 	{
 		"type": "image",
 		"src": "static/images/team2026.png",
-		"title": "TinkerHub CEAL Team 2026"
+		"title": "TinkerHub CEAL Team 2026",
+		"likabilityScore": 90
 	},
 	{
 		"type": "image",
@@ -67,26 +69,31 @@
 	{
 		"type": "image",
 		"src": "static/images/thottavadi_1.png",
-		"title": "Thottavadi"
+		"title": "Thottavadi",
+		"likabilityScore": 98
 	},
 	{
 		"type": "image",
 		"src": "static/images/thottavadi_2.png",
-		"title": "Thottavadi"
+		"title": "Thottavadi",
+		"likabilityScore": 98
 	},
 	{
 		"type": "image",
 		"src": "static/images/dirt-to-data.png",
-		"title": "Dirt to Data"
+		"title": "Dirt to Data",
+		"likabilityScore": 80
 	},
 	{
 		"type": "image",
 		"src": "static/images/tinkerterra.png",
-		"title": "TinkerTerra"
+		"title": "TinkerTerra",
+		"likabilityScore": 80
 	},
 	{
 		"type": "image",
 		"src": "static/images/useless-projects-3.0.png",
-		"title": "Useless Project 3.0"
+		"title": "Useless Project 3.0",
+		"likabilityScore": 90
 	}
 ]

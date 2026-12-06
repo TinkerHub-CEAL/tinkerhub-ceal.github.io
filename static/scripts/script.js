@@ -384,10 +384,35 @@ function initVideoSlider() {
 // --- Hero Gallery ---
 let galleryItems = [];
 
+
+function getRandomGalleryItems(items, count = 6) {
+	const pool = [...items];
+	const selected = [];
+
+	while (selected.length < count && pool.length > 0) {
+		const weights = pool.map(item =>
+			1 + (item.likabilityScore ?? 0)
+		);
+
+		const totalWeight = weights.reduce((a, b) => a + b, 0);
+
+		let random = Math.random() * totalWeight;
+
+		const index = weights.findIndex(weight => {
+			random -= weight;
+			return random <= 0;
+		});
+
+		selected.push(pool.splice(index, 1)[0]);
+	}
+
+	return selected;
+}
+
 function renderHeroGallery() {
 	const heroGalleryContainer = document.getElementById('heroGallery');
 	if (!heroGalleryContainer) return;
-	const itemsToShow = galleryItems.slice(0, 6);
+	const itemsToShow = getRandomGalleryItems(galleryItems, 6);
 	let cardsHtml = itemsToShow.map(item => {
 		const srcPath = item.src.startsWith('static/') ? (basePrefix + item.src) : item.src;
 		if (item.type === 'video') {
@@ -1020,15 +1045,15 @@ function openEventGalleryPopup(imageList, startIndex, title) {
 			if (e.target === popupEl) closeEvtGallery();
 		});
 		document.getElementById('evtGalleryClose').addEventListener('click', closeEvtGallery);
-		document.getElementById('evtGalleryClose').addEventListener('mouseenter', function() { this.style.background = 'rgba(255,255,255,0.25)'; });
-		document.getElementById('evtGalleryClose').addEventListener('mouseleave', function() { this.style.background = 'rgba(255,255,255,0.12)'; });
+		document.getElementById('evtGalleryClose').addEventListener('mouseenter', function () { this.style.background = 'rgba(255,255,255,0.25)'; });
+		document.getElementById('evtGalleryClose').addEventListener('mouseleave', function () { this.style.background = 'rgba(255,255,255,0.12)'; });
 
 		document.getElementById('evtGalleryPrev').addEventListener('click', () => navigateEvtGallery(-1));
 		document.getElementById('evtGalleryNext').addEventListener('click', () => navigateEvtGallery(1));
-		['evtGalleryPrev','evtGalleryNext'].forEach(id => {
+		['evtGalleryPrev', 'evtGalleryNext'].forEach(id => {
 			const btn = document.getElementById(id);
-			btn.addEventListener('mouseenter', function() { this.style.background = 'rgba(255,255,255,0.28)'; });
-			btn.addEventListener('mouseleave', function() { this.style.background = 'rgba(255,255,255,0.12)'; });
+			btn.addEventListener('mouseenter', function () { this.style.background = 'rgba(255,255,255,0.28)'; });
+			btn.addEventListener('mouseleave', function () { this.style.background = 'rgba(255,255,255,0.12)'; });
 		});
 	}
 
